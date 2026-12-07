@@ -9,10 +9,19 @@ def emotion_detector(text_to_analyze):
 
     response = requests.post(url, json=input_json, headers=headers)
 
-    # Parse the JSON response text into a dictionary
+    # Blank input returns status 400, so every key is set to None
+    if response.status_code == 400:
+        return {
+            'anger': None,
+            'disgust': None,
+            'fear': None,
+            'joy': None,
+            'sadness': None,
+            'dominant_emotion': None
+        }
+
     formatted = json.loads(response.text)
 
-    # Pull the emotion scores from the first prediction
     emotions = formatted['emotionPredictions'][0]['emotion']
     anger = emotions['anger']
     disgust = emotions['disgust']
@@ -20,7 +29,6 @@ def emotion_detector(text_to_analyze):
     joy = emotions['joy']
     sadness = emotions['sadness']
 
-    # The dominant emotion is the key with the highest score
     scores = {'anger': anger, 'disgust': disgust, 'fear': fear, 'joy': joy, 'sadness': sadness}
     dominant_emotion = max(scores, key=scores.get)
 
