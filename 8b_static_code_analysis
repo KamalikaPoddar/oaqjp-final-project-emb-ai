@@ -1,0 +1,23 @@
+theia@theiadocker-kamalikapodd:/home/project/final_project$ cd /home/project/final_project
+git pull origin main
+python3 -m pip install pylint
+python3 -m pylint server.py
+From https://github.com/KamalikaPoddar/oaqjp-final-project-emb-ai
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pylint in /home/theia/.local/lib/python3.10/site-packages (4.1.5)
+Requirement already satisfied: mccabe<0.8,>=0.6 in /home/theia/.local/lib/python3.10/site-packages (from pylint) (0.7.0)
+Requirement already satisfied: platformdirs>=2.2 in /home/theia/.local/lib/python3.10/site-packages (from pylint) (4.12.4)
+Requirement already satisfied: astroid<=4.4,>=4.3.4 in /home/theia/.local/lib/python3.10/site-packages (from pylint) (4.3.4)
+Requirement already satisfied: tomlkit>=0.10.1 in /home/theia/.local/lib/python3.10/site-packages (from pylint) (0.15.3)
+Requirement already satisfied: tomli>=1.1 in /home/theia/.local/lib/python3.10/site-packages (from pylint) (2.5.0)
+Requirement already satisfied: dill>=0.2 in /home/theia/.local/lib/python3.10/site-packages (from pylint) (0.4.1)
+Requirement already satisfied: isort!=5.13,<10,>=5 in /home/theia/.local/lib/python3.10/site-packages (from pylint) (9.0.2)
+Requirement already satisfied: typing-extensions>=4 in /home/theia/.local/lib/python3.10/site-packages (from astroid<=4.4,>=4.3.4->pylint) (4.16.0)
+Requirement already satisfied: mypy-extensions>=1.1.0 in /home/theia/.local/lib/python3.10/site-packages (from isort!=5.13,<10,>=5->pylint) (1.2.0)
+
+--------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+
+theia@theiadocker-kamalikapodd:/home/project/final_project$ 
