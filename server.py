@@ -1,3 +1,4 @@
+"""Flask web application that serves the emotion detection feature."""
 from flask import Flask, request, render_template
 from EmotionDetection import emotion_detector
 
@@ -6,11 +7,22 @@ app = Flask(__name__)
 
 @app.route('/')
 def render_index_page():
+    """Render the home page with the input form.
+
+    Returns:
+        str: The rendered index.html template.
+    """
     return render_template('index.html')
 
 
 @app.route('/emotionDetector')
 def emotion_detector_route():
+    """Run emotion detection on the text passed in the query string.
+
+    Returns:
+        str: A sentence with the emotion scores and the dominant emotion,
+        or an error message when the input is blank or invalid.
+    """
     text_to_analyze = request.args.get('textToAnalyze')
     result = emotion_detector(text_to_analyze)
 
